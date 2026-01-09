@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1d4a6cd25a611f8428d374d8aa51253d, type: 3}
+  m_Name: MickeyTheCarver
+  m_EditorClassIdentifier: Assembly-CSharp::CardDefinition
+  cardName: 'Mickey
+
+    The Carver'
+  color: 11
+  artwork: {fileID: 0}
+  role: artist
+  coreValue: 20
+  synergies:
+  - useTargetColor: 1
+    targetColor: 0
+    useSpecificCard: 0
+    specificCard: {fileID: 11400000}
+    description: 
+    points: 10
+    showAsStripe: 0
+    isDislike: 0
+    useStripeColorOverride: 0
+    stripeColorOverride: 12
+  hasAbility: 1
+  abilityType: Deploy
+  abilityDescription: You may banish a Red from your hand. If you do, reveal cards
+    from the deck until you find a Gold. Gain it and place the revealed cards at
+    the bottom of the deck in any order.
+  hasEndGameBonus: 0
+  endGameText: Err
+  hasEndOfGameAbility: 1
+  endOfGameText: '+10 if there is at least 1 banished red
+
+
+    +10 if with a gold'
+  internalId: aa7a5571-dd4d-48d1-9d7d-fa1556c62801
+  editorVersion: 525

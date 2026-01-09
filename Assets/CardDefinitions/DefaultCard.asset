@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1d4a6cd25a611f8428d374d8aa51253d, type: 3}
+  m_Name: DefaultCard
+  m_EditorClassIdentifier: Assembly-CSharp::CardDefinition
+  cardName: Name
+  color: 3
+  artwork: {fileID: 0}
+  role: Role
+  coreValue: 99
+  synergies:
+  - useTargetColor: 1
+    targetColor: 3
+    useSpecificCard: 0
+    specificCard: {fileID: 0}
+    description: 
+    points: 1
+    showAsStripe: 0
+    isDislike: 0
+    useStripeColorOverride: 0
+    stripeColorOverride: 0
+  - useTargetColor: 0
+    targetColor: 11
+    useSpecificCard: 1
+    specificCard: {fileID: 11400000, guid: c83ddcffc07902d4ea461d653ffb67c9, type: 2}
+    description: 
+    points: -99
+    showAsStripe: 0
+    isDislike: 1
+    useStripeColorOverride: 0
+    stripeColorOverride: 0
+  hasAbility: 1
+  abilityType: Deployh
+  abilityDescription: Ability Description
+  hasEndGameBonus: 0
+  endGameText: Err
+  hasEndOfGameAbility: 1
+  endOfGameText: EOG Txt
+  internalId: aa7a5571-dd4d-48d1-9d7d-fa1556c62801
+  editorVersion: 423
