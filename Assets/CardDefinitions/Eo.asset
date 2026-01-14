@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1d4a6cd25a611f8428d374d8aa51253d, type: 3}
+  m_Name: Eo
+  m_EditorClassIdentifier: Assembly-CSharp::CardDefinition
+  cardName: Eo
+  color: 9
+  artwork: {fileID: 0}
+  role: 
+  coreValue: 10
+  synergies: []
+  hasAbility: 0
+  abilityType: 
+  abilityDescription: Each opponent must revealk a Red. If they can't. They lost
+    1 Helium.
+  hasEndGameBonus: 0
+  endGameText: 
+  hasEndOfGameAbility: 0
+  endOfGameText: 
+  internalId: 
+  editorVersion: 91
