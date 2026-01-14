@@ -16,7 +16,7 @@ MonoBehaviour:
 
     The Carver'
   color: 11
-  artwork: {fileID: 0}
+  artwork: {fileID: 21300000, guid: c02f45376ebb5034487f7246381b6e1c, type: 3}
   role: artist
   coreValue: 20
   synergies:
@@ -43,4 +43,4 @@ MonoBehaviour:
 
     +10 if with a gold'
   internalId: aa7a5571-dd4d-48d1-9d7d-fa1556c62801
-  editorVersion: 525
+  editorVersion: 527
