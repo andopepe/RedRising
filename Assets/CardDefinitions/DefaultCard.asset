@@ -39,11 +39,11 @@ MonoBehaviour:
     useStripeColorOverride: 0
     stripeColorOverride: 0
   hasAbility: 1
-  abilityType: Deployh
+  abilityType: Deploy
   abilityDescription: Ability Description
   hasEndGameBonus: 0
   endGameText: Err
   hasEndOfGameAbility: 1
   endOfGameText: EOG Txt
   internalId: aa7a5571-dd4d-48d1-9d7d-fa1556c62801
-  editorVersion: 423
+  editorVersion: 427
