@@ -9,7 +9,7 @@ public class CardHover : MonoBehaviour, IPointerEnterHandler, IPointerExitHandle
     [HideInInspector] public Quaternion originalLocalRotation;
 
     [Header("Hover Settings")]
-    public float hoverHeight = 50f;
+    public float hoverHeight = 175f;
     public float hoverScale = 1.3f;
     public float hoverDuration = 0.2f;
 
