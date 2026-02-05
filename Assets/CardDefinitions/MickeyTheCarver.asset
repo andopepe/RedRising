@@ -16,31 +16,34 @@ MonoBehaviour:
 
     The Carver'
   color: 11
-  artwork: {fileID: 21300000, guid: c02f45376ebb5034487f7246381b6e1c, type: 3}
-  role: artist
+  frontArtwork: {fileID: 21300000, guid: c02f45376ebb5034487f7246381b6e1c, type: 3}
+  backArtwork: {fileID: 21300000, guid: 13a6240664da7714ebc5cdfd4d42be80, type: 3}
   coreValue: 20
   synergies:
-  - useTargetColor: 1
-    targetColor: 0
-    useSpecificCard: 0
-    specificCard: {fileID: 11400000}
-    description: 
-    points: 10
-    showAsStripe: 0
-    isDislike: 0
-    useStripeColorOverride: 0
-    stripeColorOverride: 12
-  hasAbility: 1
-  abilityType: Deploy
-  abilityDescription: You may banish a Red from your hand. If you do, reveal cards
-    from the deck until you find a Gold. Gain it and place the revealed cards at
-    the bottom of the deck in any order.
-  hasEndGameBonus: 0
-  endGameText: Err
-  hasEndOfGameAbility: 1
-  endOfGameText: '+10 if there is at least 1 banished red
-
-
-    +10 if with a gold'
+  - summary: Ignore any lost points from Yellow.
+    conditionKind: 3
+    zone: 0
+    matchMode: 0
+    scoreMode: 1
+    flatPoints: -3
+    pointsPerMatch: 3
+    maxPoints: 0
+    targets:
+    - referenceMode: 1
+      targetColor: 13
+      specificCard: {fileID: 0}
+      excludeSpecificCard: 0
+      excludedCard: {fileID: 11400000, guid: 31cea97c6d18e9a4d9ba72cb00fb2fad, type: 2}
+    unlessHasSovereignToken: 0
+    anyGroups: []
+    distinctColorPoints: 12
+    distinctColorMaxPoints: 0
+    playerResourceType: 0
+    resourceCheck: 5
+    sovereignCheck: 0
+    resourcePointsPerUnit: 4
+    resourceMaxPoints: 0
+    resourceMin: 0
+    resourceMax: 0
   internalId: aa7a5571-dd4d-48d1-9d7d-fa1556c62801
-  editorVersion: 527
+  editorVersion: 1257

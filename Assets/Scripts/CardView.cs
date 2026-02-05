@@ -16,7 +16,6 @@ public class CardView : MonoBehaviour
     #if UNITY_EDITOR
         CardDefinition _lastDefinition;
         int _lastDefinitionVersion = -1;
-
     #endif
 
     void Update()
