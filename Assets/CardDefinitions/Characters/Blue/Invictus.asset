@@ -1,0 +1,63 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1d4a6cd25a611f8428d374d8aa51253d, type: 3}
+  m_Name: Invictus
+  m_EditorClassIdentifier: Assembly-CSharp::CardDefinition
+  cardName: Invictus
+  color: 0
+  frontArtwork: {fileID: 21300000, guid: 61988715b1fbd084baab1bd2a3bae83c, type: 3}
+  backArtwork: {fileID: 21300000, guid: 13a6240664da7714ebc5cdfd4d42be80, type: 3}
+  coreValue: 19
+  synergies:
+  - summary: +16 if you have the most progress on the Fleet Track (or tied for the
+      most).
+    conditionKind: 2
+    zone: 0
+    matchMode: 0
+    scoreMode: 0
+    flatPoints: 16
+    pointsPerMatch: 0
+    maxPoints: 0
+    targets: []
+    unlessHasSovereignToken: 0
+    anyGroups: []
+    distinctColorPoints: 0
+    distinctColorMaxPoints: 0
+    playerResourceType: 0
+    resourceCheck: 0
+    sovereignCheck: 0
+    resourcePointsPerUnit: 0
+    resourceMaxPoints: 0
+    resourceMin: 0
+    resourceMax: 0
+  - summary: -9 if an opponent has more progress on the Fleet Track.
+    conditionKind: 2
+    zone: 0
+    matchMode: 0
+    scoreMode: 0
+    flatPoints: -9
+    pointsPerMatch: 0
+    maxPoints: 0
+    targets: []
+    unlessHasSovereignToken: 0
+    anyGroups: []
+    distinctColorPoints: 0
+    distinctColorMaxPoints: 0
+    playerResourceType: 0
+    resourceCheck: 2
+    sovereignCheck: 0
+    resourcePointsPerUnit: 0
+    resourceMaxPoints: 0
+    resourceMin: 0
+    resourceMax: 0
+  internalId: 
+  editorVersion: 18

@@ -13,37 +13,10 @@ MonoBehaviour:
   m_Name: DefaultCard
   m_EditorClassIdentifier: Assembly-CSharp::CardDefinition
   cardName: Name
-  color: 3
-  artwork: {fileID: 0}
-  role: Role
-  coreValue: 99
-  synergies:
-  - useTargetColor: 1
-    targetColor: 3
-    useSpecificCard: 0
-    specificCard: {fileID: 0}
-    description: 
-    points: 1
-    showAsStripe: 0
-    isDislike: 0
-    useStripeColorOverride: 0
-    stripeColorOverride: 0
-  - useTargetColor: 0
-    targetColor: 11
-    useSpecificCard: 1
-    specificCard: {fileID: 11400000, guid: c83ddcffc07902d4ea461d653ffb67c9, type: 2}
-    description: 
-    points: -99
-    showAsStripe: 0
-    isDislike: 1
-    useStripeColorOverride: 0
-    stripeColorOverride: 0
-  hasAbility: 1
-  abilityType: Deploy
-  abilityDescription: Ability Description
-  hasEndGameBonus: 0
-  endGameText: Err
-  hasEndOfGameAbility: 1
-  endOfGameText: EOG Txt
+  color: 0
+  frontArtwork: {fileID: 21300000, guid: 13a6240664da7714ebc5cdfd4d42be80, type: 3}
+  backArtwork: {fileID: 21300000, guid: 13a6240664da7714ebc5cdfd4d42be80, type: 3}
+  coreValue: 0
+  synergies: []
   internalId: aa7a5571-dd4d-48d1-9d7d-fa1556c62801
-  editorVersion: 427
+  editorVersion: 443

@@ -3,6 +3,10 @@ using System.Collections.Generic;
 using UnityEngine;
 using Alchemy.Inspector;
 
+#if UNITY_EDITOR
+using UnityEditor;
+#endif
+
 public enum CardColor
 {
     Blue,
@@ -30,9 +34,13 @@ public enum CardReferenceMode
 
 public enum SynergyZone
 {
-    Anywhere,
-    InHandWith,
-    InBanishedWith
+    AnyLocation,   // all locations
+    Hand,       // cards in your hand
+    Banished,   // cards in banished
+    Mars,
+    Luna,
+    Jupiter,
+    Institute
 }
 
 public enum SynergyMatchMode
@@ -92,7 +100,7 @@ public class CardDefinition : ScriptableObject
     [TextArea(2, 4)]
     public string cardName;
 
-    [LabelText("Color (caste)")]
+    [LabelText("Color")]
     public CardColor color;
 
     [LabelText("Artwork"), AssetsOnly]
@@ -114,6 +122,40 @@ public class CardDefinition : ScriptableObject
     [Serializable]
     public class SynergyEntry
     {
+
+        private string ZoneSuffix()
+        {
+            return zone switch
+            {
+                SynergyZone.AnyLocation => " on all locations",
+                SynergyZone.Hand => " in your hand",
+                SynergyZone.Banished => " in banished",
+                SynergyZone.Mars => " on Mars",
+                SynergyZone.Luna => " on Luna",
+                SynergyZone.Jupiter => " on Jupiter",
+                SynergyZone.Institute => " on the Institute",
+                _ => ""
+            };
+        }
+
+        private static string FormatListAmp(List<string> items)
+        {
+            if (items == null || items.Count == 0)
+                return "(none)";
+            if (items.Count == 1)
+                return items[0];
+            if (items.Count == 2)
+                return $"{items[0]} & {items[1]}";
+
+            string s = "";
+            for (int i = 0; i < items.Count; i++)
+            {
+                if (i == items.Count - 1) s += "& " + items[i];
+                else s += items[i] + ", ";
+            }
+            return s;
+        }
+
         [ReadOnly]
         [LabelText("Summary")]
         [TextArea(3, 6)]
@@ -126,7 +168,7 @@ public class CardDefinition : ScriptableObject
         [HorizontalGroup("Row1")]
         [ShowIf(nameof(IsCardTargetsOrAnyGroup))]
         [LabelText("Zone")]
-        public SynergyZone zone = SynergyZone.Anywhere;
+        public SynergyZone zone = SynergyZone.AnyLocation;
 
         [HorizontalGroup("Row1")]
         [ShowIf(nameof(IsCardTargetsOrAnyGroup))]
@@ -366,7 +408,8 @@ public class CardDefinition : ScriptableObject
             if (names.Count == 0)
                 return "(No valid targets)";
 
-            string targetList = FormatList(names);
+            string targetList = FormatListAmp(names);
+            string zoneSuffix = ZoneSuffix();
 
             if (ShowFlatPoints)
             {
@@ -375,17 +418,12 @@ public class CardDefinition : ScriptableObject
                 string sign = flatPoints < 0 ? "-" : "+";
                 string amount = $"{sign}{Mathf.Abs(flatPoints)}";
 
-                if (zone == SynergyZone.InBanishedWith)
-                {
-                    return $"{amount} if there is at least 1 banished {targetList}.";
-                }
-
                 if (matchMode == SynergyMatchMode.ExactlyOneType && names.Count > 1)
-                    return $"{amount} if with exactly one of {targetList}.";
+                    return $"{amount} if with exactly one of {targetList}{zoneSuffix}.";
 
                 bool single = names.Count == 1;
                 string article = single && allColors ? "a " : "";
-                return $"{amount} if with {article}{targetList}.";
+                return $"{amount} if with {article}{targetList}{zoneSuffix}.";
             }
             else
             {
@@ -394,12 +432,12 @@ public class CardDefinition : ScriptableObject
                 string sign = pointsPerMatch < 0 ? "-" : "+";
                 string amount = $"{sign}{Mathf.Abs(pointsPerMatch)}";
                 string cap = maxPoints > 0 ? $" (max {maxPoints})" : "";
-                string where = zone == SynergyZone.InBanishedWith ? " banished " : " ";
                 string noun = allColors ? "card" : "";
 
-                return $"{amount} for each{where}{targetList} {noun}{cap}.";
+                return $"{amount} for each {targetList} {noun}{zoneSuffix}{cap}.";
             }
         }
+
 
         // ----------------------- ANY GROUP SUMMARY (OR logic) -----------------------
         private string BuildAnyGroupSummary()
@@ -414,6 +452,7 @@ public class CardDefinition : ScriptableObject
 
                 string sign = flatPoints < 0 ? "-" : "+";
                 string amount = $"{sign}{Mathf.Abs(flatPoints)}";
+                string zoneSuffix = ZoneSuffix();
 
                 var condParts = new List<string>();
 
@@ -475,7 +514,7 @@ public class CardDefinition : ScriptableObject
                     return "(No valid groups)";
 
                 string conditionText = FormatPhraseList(condParts);
-                return $"{amount} if {conditionText}.";
+                return $"{amount} if {conditionText}{zoneSuffix}.";
             }
             else
             {
@@ -511,7 +550,7 @@ public class CardDefinition : ScriptableObject
                     return "(No targets)";
 
                 string targetText = FormatList(allNames);
-                string where = zone == SynergyZone.InBanishedWith ? " banished " : " ";
+                string where = zone == SynergyZone.Banished ? " banished " : " ";
                 string noun = allColors ? "card" : "";
                 return $"{amount} for each{where}{targetText} {noun}{cap}.";
             }
@@ -759,27 +798,35 @@ public class CardDefinition : ScriptableObject
     [Serializable]
     public class SynergyTarget
     {
+        // Mode always visible, fixed width so it never collapses
         [HorizontalGroup("TargetRow")]
+        [LabelWidth(45)]
         [LabelText("Mode")]
         public CardReferenceMode referenceMode;
 
+        // Color or card, each gets its own width so the layout is stable
         [HorizontalGroup("TargetRow")]
         [ShowIf(nameof(IsColor))]
+        [LabelWidth(45)]
         [LabelText("Color")]
         public CardColor targetColor;
 
         [HorizontalGroup("TargetRow")]
         [ShowIf(nameof(IsCard))]
+        [LabelWidth(45)]
         [LabelText("Card")]
         public CardDefinition specificCard;
 
+        // Exclude toggle and except card
         [HorizontalGroup("TargetRow")]
         [ShowIf(nameof(IsColor))]
-        [LabelText("Exclude card")]
+        [LabelWidth(70)]
+        [LabelText("Exclude")]
         public bool excludeSpecificCard;
 
         [HorizontalGroup("TargetRow")]
         [ShowIf(nameof(ShowExcludedCard))]
+        [LabelWidth(55)]
         [LabelText("Except")]
         public CardDefinition excludedCard;
 
@@ -787,6 +834,7 @@ public class CardDefinition : ScriptableObject
         private bool IsCard => referenceMode == CardReferenceMode.SpecificCard;
         private bool ShowExcludedCard => IsColor && excludeSpecificCard;
     }
+
 
     // ======================================================================
     // META
@@ -803,6 +851,68 @@ public class CardDefinition : ScriptableObject
         if (string.IsNullOrWhiteSpace(internalId))
             internalId = Guid.NewGuid().ToString();
     }
+
+#if UNITY_EDITOR
+    private const string CharactersRoot = "Assets/Materials/Characters";
+    private const string CardBackPath = "Assets/Materials/CardBack/CardBack.png";
+
+    [Button]
+    [LabelText("Auto assign artwork")]
+    private void AutoAssignArtworkButton()
+    {
+        AutoAssignArtwork(overwriteExisting: false);
+    }
+
+    [Button]
+    [LabelText("Auto assign artwork (overwrite)")]
+    private void AutoAssignArtworkOverwriteButton()
+    {
+        AutoAssignArtwork(overwriteExisting: true);
+    }
+
+    private void AutoAssignArtwork(bool overwriteExisting)
+    {
+        if (string.IsNullOrWhiteSpace(cardName))
+        {
+            Debug.LogWarning("CardDefinition: cardName is empty. Cannot auto assign artwork.");
+            return;
+        }
+
+        // Front
+        if (overwriteExisting || frontArtwork == null)
+        {
+            string colorFolder = color.ToString();
+            string expectedFrontPath = $"{CharactersRoot}/{colorFolder}/{cardName.Replace(' ', '_')}.png";
+
+            var sprite = AssetDatabase.LoadAssetAtPath<Sprite>(expectedFrontPath);
+            if (sprite != null)
+            {
+                frontArtwork = sprite;
+            }
+            else
+            {
+                Debug.LogWarning($"CardDefinition: Could not find front artwork at {expectedFrontPath}");
+            }
+        }
+
+        // Back
+        if (overwriteExisting || backArtwork == null)
+        {
+            var backSprite = AssetDatabase.LoadAssetAtPath<Sprite>(CardBackPath);
+            if (backSprite != null)
+            {
+                backArtwork = backSprite;
+            }
+            else
+            {
+                Debug.LogWarning($"CardDefinition: Could not find back artwork at {CardBackPath}");
+            }
+        }
+
+        EditorUtility.SetDirty(this);
+        AssetDatabase.SaveAssets();
+    }
+#endif
 
 #if UNITY_EDITOR
     [HideInInspector]
