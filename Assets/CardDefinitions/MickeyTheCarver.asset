@@ -20,12 +20,12 @@ MonoBehaviour:
   backArtwork: {fileID: 21300000, guid: 13a6240664da7714ebc5cdfd4d42be80, type: 3}
   coreValue: 20
   synergies:
-  - summary: Ignore any lost points from Yellow.
-    conditionKind: 3
-    zone: 0
-    matchMode: 0
-    scoreMode: 1
-    flatPoints: -3
+  - summary: +14 if with exactly one of Yellow & Red in your hand.
+    conditionKind: 0
+    zone: 1
+    matchMode: 1
+    scoreMode: 0
+    flatPoints: 14
     pointsPerMatch: 3
     maxPoints: 0
     targets:
@@ -34,8 +34,19 @@ MonoBehaviour:
       specificCard: {fileID: 0}
       excludeSpecificCard: 0
       excludedCard: {fileID: 11400000, guid: 31cea97c6d18e9a4d9ba72cb00fb2fad, type: 2}
+    - referenceMode: 1
+      targetColor: 9
+      specificCard: {fileID: 0}
+      excludeSpecificCard: 0
+      excludedCard: {fileID: 11400000, guid: 31cea97c6d18e9a4d9ba72cb00fb2fad, type: 2}
     unlessHasSovereignToken: 0
-    anyGroups: []
+    anyGroups:
+    - targets: []
+      requiredCount: 0
+      requireAbsence: 0
+    - targets: []
+      requiredCount: 0
+      requireAbsence: 0
     distinctColorPoints: 12
     distinctColorMaxPoints: 0
     playerResourceType: 0
@@ -46,4 +57,4 @@ MonoBehaviour:
     resourceMin: 0
     resourceMax: 0
   internalId: aa7a5571-dd4d-48d1-9d7d-fa1556c62801
-  editorVersion: 1257
+  editorVersion: 1343
